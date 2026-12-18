@@ -1,0 +1,135 @@
+[
+  {
+    "file": "Dub Zap - Gunnar Olsen.wav",
+    "seconds": 24.666145,
+    "lufs": -6.2,
+    "range_lu": 4.9,
+    "true_peak_dbtp": 1.3,
+    "whole": {"peak_dbfs": 0.0, "rms_dbfs": -8.68, "stereo_correlation": 0.896, "mono_loss_db": -0.23, "band_dbfs": [-11.1, -14.8, -19.4, -18.1], "side_mid_db": [-25.9, -8.8], "dominant_hz": [61, 247], "level_spread_db": 10.8},
+    "pulse_candidates": [{"bpm": 69.9, "correlation": 0.501}, {"bpm": 92.5, "correlation": 0.361}, {"bpm": 139.9, "correlation": 0.341}, {"bpm": 55.7, "correlation": 0.323}],
+    "waveform_s": [[3.4286, 0.416], [6.8571, 0.312], [1.7143, 0.251], [10.2857, 0.246], [5.1429, 0.211], [0.4286, 0.184], [1.2857, 0.182], [4.7143, 0.162]],
+    "attack_s": {"0-150": [[3.4272, 0.303], [1.7161, 0.247], [0.2145, 0.236], [10.2866, 0.227], [6.8594, 0.213], [5.1433, 0.196], [1.5016, 0.185]], "150-1000": [[3.4272, 0.339], [0.2145, 0.269], [0.858, 0.228], [0.6435, 0.217], [4.0707, 0.212], [6.8594, 0.212], [0.429, 0.21]], "1000-4410": [[3.4272, 0.462], [6.8544, 0.316], [1.7161, 0.315], [10.2866, 0.259], [5.1433, 0.247], [0.2095, 0.21], [8.5705, 0.206]]},
+    "sections": [
+      {"start": 0.0, "end": 5.22, "peak_dbfs": 0.0, "rms_dbfs": -15.05, "stereo_correlation": 0.098, "mono_loss_db": -2.61, "band_dbfs": [-26.2, -19.1, -19.9, -26.2], "side_mid_db": [-8.4, -0.3], "dominant_hz": [39, 481], "level_spread_db": 10.3},
+      {"start": 5.22, "end": 18.94, "peak_dbfs": 0.0, "rms_dbfs": -7.86, "stereo_correlation": 0.937, "mono_loss_db": -0.14, "band_dbfs": [-10.5, -14.0, -18.7, -17.4], "side_mid_db": [-25.8, -11.2], "dominant_hz": [61, 247], "level_spread_db": 3.9},
+      {"start": 18.94, "end": 24.6661, "peak_dbfs": 0.0, "rms_dbfs": -7.89, "stereo_correlation": 0.937, "mono_loss_db": -0.14, "band_dbfs": [-9.7, -14.7, -21.2, -16.8], "side_mid_db": [-32.2, -10.4], "dominant_hz": [61, 491], "level_spread_db": 6.5}
+    ]
+  },
+  {
+    "file": "Dyalla - Bodega Cat (Loop).mp3",
+    "seconds": 20.656259,
+    "lufs": -14.7,
+    "range_lu": 2.0,
+    "true_peak_dbtp": -3.2,
+    "whole": {"peak_dbfs": -3.27, "rms_dbfs": -16.6, "stereo_correlation": 0.708, "mono_loss_db": -0.69, "band_dbfs": [-20.4, -21.5, -23.7, -29.9], "side_mid_db": [-18.3, -4.9], "dominant_hz": [50, 392], "level_spread_db": 7.9},
+    "pulse_candidates": [{"bpm": 187.9, "correlation": 0.497}, {"bpm": 62.0, "correlation": 0.401}, {"bpm": 92.5, "correlation": 0.368}, {"bpm": 78.1, "correlation": 0.225}],
+    "waveform_s": [[2.5807, 0.432], [5.1612, 0.351], [0.3231, 0.216], [1.2902, 0.192], [1.1696, 0.184], [1.6134, 0.171], [2.2576, 0.164], [1.0891, 0.158]],
+    "attack_s": {"0-150": [[2.5791, 0.391], [5.1633, 0.33], [1.2921, 0.244], [0.3193, 0.236], [2.2599, 0.206], [0.9678, 0.204], [1.6163, 0.177]], "150-1000": [[2.5791, 0.493], [0.3243, 0.357], [5.1633, 0.345], [0.9678, 0.284], [1.6163, 0.28], [2.9034, 0.278], [2.2599, 0.269]], "1000-4410": [[2.5791, 0.694], [1.2921, 0.658], [5.1633, 0.567], [3.8712, 0.521], [6.4553, 0.388], [0.3243, 0.368], [7.7424, 0.354]]},
+    "sections": [
+      {"start": 0.0, "end": 10.323, "peak_dbfs": -3.27, "rms_dbfs": -15.17, "stereo_correlation": 0.852, "mono_loss_db": -0.33, "band_dbfs": [-17.6, -20.6, -26.0, -28.1], "side_mid_db": [-18.1, -7.5], "dominant_hz": [50, 391], "level_spread_db": 8.4},
+      {"start": 10.323, "end": 15.484, "peak_dbfs": -5.3, "rms_dbfs": -19.04, "stereo_correlation": 0.33, "mono_loss_db": -1.77, "band_dbfs": [-29.4, -23.9, -21.9, -32.5], "side_mid_db": [-26.7, -2.5], "dominant_hz": [112, 391], "level_spread_db": 2.8},
+      {"start": 15.484, "end": 20.6563, "peak_dbfs": -4.54, "rms_dbfs": -18.48, "stereo_correlation": 0.423, "mono_loss_db": -1.48, "band_dbfs": [-29.5, -21.4, -22.6, -33.2], "side_mid_db": [-26.3, -3.5], "dominant_hz": [99, 294], "level_spread_db": 3.2}
+    ]
+  },
+  {
+    "file": "Godmode - Traversing.mp3",
+    "seconds": 98.081088,
+    "lufs": -13.7,
+    "range_lu": 6.4,
+    "true_peak_dbtp": -0.2,
+    "whole": {"peak_dbfs": -0.19, "rms_dbfs": -15.69, "stereo_correlation": 0.498, "mono_loss_db": -1.26, "band_dbfs": [-20.3, -18.2, -25.4, -61.0], "side_mid_db": [-6.2, -4.2], "dominant_hz": [84, 246], "level_spread_db": 9.5},
+    "pulse_candidates": [{"bpm": 117.9, "correlation": 0.85}, {"bpm": 59.0, "correlation": 0.783}, {"bpm": 78.1, "correlation": 0.391}, {"bpm": 154.2, "correlation": 0.372}],
+    "waveform_s": [[0.5159, 0.2], [1.0435, 0.095], [0.7721, 0.093], [1.5113, 0.093], [0.2882, 0.092], [0.9714, 0.083], [0.5884, 0.074], [0.3866, 0.071]],
+    "attack_s": {"0-150": [[0.5138, 0.156], [1.0227, 0.108], [24.5193, 0.093], [24.0054, 0.092], [1.5365, 0.087], [23.4966, 0.082], [12.2621, 0.068]], "150-1000": [[0.5088, 0.733], [1.0227, 0.685], [1.5315, 0.662], [2.5542, 0.63], [2.0454, 0.629], [12.2621, 0.597], [12.771, 0.59]], "1000-4410": [[0.1297, 0.736], [0.3841, 0.68], [0.2544, 0.67], [0.5088, 0.629], [6.1311, 0.569], [6.0014, 0.507], [6.2558, 0.5]]},
+    "sections": [
+      {"start": 0.0, "end": 6.0, "peak_dbfs": -0.19, "rms_dbfs": -13.45, "stereo_correlation": 0.588, "mono_loss_db": -1.0, "band_dbfs": [-18.9, -15.1, -25.1, -73.5], "side_mid_db": [-5.7, -5.9], "dominant_hz": [85, 246], "level_spread_db": 8.7},
+      {"start": 6.0, "end": 12.0, "peak_dbfs": -0.22, "rms_dbfs": -17.0, "stereo_correlation": 0.482, "mono_loss_db": -1.32, "band_dbfs": [-20.3, -20.1, -33.8, -74.7], "side_mid_db": [-4.5, -5.0], "dominant_hz": [80, 326], "level_spread_db": 7.3},
+      {"start": 12.0, "end": 24.52, "peak_dbfs": -0.3, "rms_dbfs": -15.52, "stereo_correlation": 0.623, "mono_loss_db": -0.91, "band_dbfs": [-19.3, -18.6, -24.8, -74.3], "side_mid_db": [-7.4, -5.8], "dominant_hz": [84, 246], "level_spread_db": 11.2},
+      {"start": 24.52, "end": 34.74, "peak_dbfs": -0.23, "rms_dbfs": -15.51, "stereo_correlation": 0.527, "mono_loss_db": -1.17, "band_dbfs": [-19.7, -18.2, -25.0, -73.8], "side_mid_db": [-4.8, -5.3], "dominant_hz": [84, 246], "level_spread_db": 8.1},
+      {"start": 34.74, "end": 49.04, "peak_dbfs": -0.21, "rms_dbfs": -15.58, "stereo_correlation": 0.489, "mono_loss_db": -1.28, "band_dbfs": [-20.4, -17.9, -25.2, -65.0], "side_mid_db": [-7.6, -3.6], "dominant_hz": [84, 246], "level_spread_db": 6.9},
+      {"start": 49.04, "end": 73.56, "peak_dbfs": -0.2, "rms_dbfs": -15.42, "stereo_correlation": 0.468, "mono_loss_db": -1.34, "band_dbfs": [-20.3, -17.9, -25.1, -64.9], "side_mid_db": [-6.3, -3.6], "dominant_hz": [84, 246], "level_spread_db": 6.9},
+      {"start": 73.56, "end": 90.0, "peak_dbfs": -0.2, "rms_dbfs": -15.36, "stereo_correlation": 0.419, "mono_loss_db": -1.49, "band_dbfs": [-20.5, -17.8, -24.2, -54.2], "side_mid_db": [-5.9, -3.1], "dominant_hz": [84, 166], "level_spread_db": 6.7},
+      {"start": 90.0, "end": 98.0811, "peak_dbfs": -5.64, "rms_dbfs": -23.0, "stereo_correlation": 0.214, "mono_loss_db": -2.17, "band_dbfs": [-29.4, -25.4, -31.2, -68.9], "side_mid_db": [-6.2, -1.0], "dominant_hz": [83, 163], "level_spread_db": 23.5}
+    ]
+  },
+  {
+    "file": "Aaron Kenny - Gaiety in the Golden Age.mp3",
+    "seconds": 118.4,
+    "lufs": -16.4,
+    "range_lu": 6.4,
+    "true_peak_dbtp": -1.5,
+    "whole": {"peak_dbfs": -1.5, "rms_dbfs": -18.96, "stereo_correlation": 0.189, "mono_loss_db": -2.27, "band_dbfs": [-23.3, -25.4, -23.2, -35.4], "side_mid_db": [-0.9, -2.1], "dominant_hz": [65, 1048], "level_spread_db": 6.7},
+    "pulse_candidates": [{"bpm": 150.3, "correlation": 0.542}, {"bpm": 75.2, "correlation": 0.493}, {"bpm": 60.1, "correlation": 0.472}, {"bpm": 100.2, "correlation": 0.468}],
+    "waveform_s": [[0.3093, 0.085], [0.3889, 0.076], [0.4807, 0.06], [3.2, 0.053], [0.7417, 0.043], [0.5578, 0.04], [0.8227, 0.039], [0.6615, 0.038]],
+    "attack_s": {"0-150": [[0.1297, 0.142], [0.3941, 0.138], [0.8032, 0.133], [0.2494, 0.129], [0.3193, 0.123], [0.4639, 0.121], [0.6286, 0.11]], "150-1000": [[0.3991, 0.391], [0.1995, 0.367], [0.5986, 0.343], [0.7982, 0.335], [1.0027, 0.326], [1.1973, 0.296], [1.6014, 0.289]], "1000-4410": [[0.1995, 0.657], [0.3991, 0.655], [0.5986, 0.594], [0.7982, 0.578], [0.0948, 0.577], [0.9977, 0.531], [0.2993, 0.5]]},
+    "sections": [
+      {"start": 0.0, "end": 3.2, "peak_dbfs": -7.14, "rms_dbfs": -21.96, "stereo_correlation": 0.301, "mono_loss_db": -1.87, "band_dbfs": [-48.0, -32.8, -22.6, -32.9], "side_mid_db": [-6.8, -2.2], "dominant_hz": [100, 1051], "level_spread_db": 3.0},
+      {"start": 3.2, "end": 16.0, "peak_dbfs": -5.79, "rms_dbfs": -20.31, "stereo_correlation": 0.187, "mono_loss_db": -2.31, "band_dbfs": [-22.7, -24.9, -32.0, -46.0], "side_mid_db": [-1.4, -1.6], "dominant_hz": [65, 220], "level_spread_db": 5.1},
+      {"start": 16.0, "end": 28.8, "peak_dbfs": -3.37, "rms_dbfs": -18.63, "stereo_correlation": 0.191, "mono_loss_db": -2.3, "band_dbfs": [-20.7, -25.2, -26.8, -39.7], "side_mid_db": [-1.2, -1.9], "dominant_hz": [73, 220], "level_spread_db": 5.4},
+      {"start": 28.8, "end": 48.0, "peak_dbfs": -3.9, "rms_dbfs": -18.66, "stereo_correlation": 0.142, "mono_loss_db": -2.44, "band_dbfs": [-23.4, -24.7, -23.1, -33.6], "side_mid_db": [0.2, -1.9], "dominant_hz": [87, 880], "level_spread_db": 3.4},
+      {"start": 48.0, "end": 64.0, "peak_dbfs": -3.82, "rms_dbfs": -19.6, "stereo_correlation": 0.215, "mono_loss_db": -2.2, "band_dbfs": [-22.3, -26.2, -26.4, -38.0], "side_mid_db": [-1.7, -1.8], "dominant_hz": [65, 220], "level_spread_db": 5.9},
+      {"start": 64.0, "end": 67.2, "peak_dbfs": -1.81, "rms_dbfs": -17.48, "stereo_correlation": 0.263, "mono_loss_db": -2.0, "band_dbfs": [-33.3, -24.4, -18.4, -30.2], "side_mid_db": [-1.3, -2.5], "dominant_hz": [130, 1052], "level_spread_db": 6.7},
+      {"start": 67.2, "end": 86.4, "peak_dbfs": -3.93, "rms_dbfs": -18.34, "stereo_correlation": 0.142, "mono_loss_db": -2.44, "band_dbfs": [-23.2, -24.1, -22.3, -41.2], "side_mid_db": [-0.1, -1.8], "dominant_hz": [87, 880], "level_spread_db": 3.2},
+      {"start": 86.4, "end": 92.8, "peak_dbfs": -6.1, "rms_dbfs": -22.08, "stereo_correlation": 0.283, "mono_loss_db": -1.93, "band_dbfs": [-32.7, -25.3, -26.9, -41.6], "side_mid_db": [-1.2, -2.5], "dominant_hz": [97, 886], "level_spread_db": 8.6},
+      {"start": 92.8, "end": 105.6, "peak_dbfs": -3.12, "rms_dbfs": -18.41, "stereo_correlation": 0.19, "mono_loss_db": -2.29, "band_dbfs": [-21.7, -28.5, -22.7, -31.8], "side_mid_db": [-0.9, -1.9], "dominant_hz": [73, 1042], "level_spread_db": 4.2},
+      {"start": 105.6, "end": 114.0, "peak_dbfs": -1.5, "rms_dbfs": -16.44, "stereo_correlation": 0.265, "mono_loss_db": -1.99, "band_dbfs": [-28.4, -24.7, -17.4, -31.1], "side_mid_db": [-0.9, -2.4], "dominant_hz": [131, 1049], "level_spread_db": 6.4},
+      {"start": 114.0, "end": 118.4, "peak_dbfs": -24.39, "rms_dbfs": -41.19, "stereo_correlation": -0.046, "mono_loss_db": -3.22, "band_dbfs": [-45.0, -45.3, -66.3, -82.3], "side_mid_db": [0.0, 0.8], "dominant_hz": [65, 195], "level_spread_db": 50.4}
+    ]
+  },
+  {
+    "file": "Biz Baz Studio - Apprehensive at Best.mp3",
+    "seconds": 102.812154,
+    "lufs": -9.1,
+    "range_lu": 5.5,
+    "true_peak_dbtp": 2.1,
+    "whole": {"peak_dbfs": 0.26, "rms_dbfs": -10.53, "stereo_correlation": 0.442, "mono_loss_db": -1.42, "band_dbfs": [-13.6, -16.7, -16.7, -28.7], "side_mid_db": [-6.8, -2.1], "dominant_hz": [87, 524], "level_spread_db": 11.3},
+    "pulse_candidates": [{"bpm": 95.5, "correlation": 0.401}, {"bpm": 72.5, "correlation": 0.35}, {"bpm": 143.2, "correlation": 0.302}, {"bpm": 57.3, "correlation": 0.282}],
+    "waveform_s": [[5.8333, 0.554], [11.6667, 0.499], [17.5, 0.419], [2.917, 0.396], [23.3333, 0.366], [8.7501, 0.364], [14.5834, 0.348], [20.4166, 0.317]],
+    "attack_s": {"0-150": [[5.8317, 0.296], [17.5002, 0.238], [11.6685, 0.233], [2.9184, 0.189], [23.332, 0.177], [8.7501, 0.162], [14.5819, 0.117]], "150-1000": [[0.2095, 0.326], [5.8317, 0.304], [1.2522, 0.304], [0.4141, 0.298], [2.9184, 0.283], [0.8331, 0.28], [0.6236, 0.271]], "1000-4410": [[2.9184, 0.62], [0.6236, 0.565], [5.8317, 0.56], [1.4567, 0.554], [0.2045, 0.549], [0.8331, 0.535], [0.4141, 0.513]]},
+    "sections": [
+      {"start": 0.0, "end": 12.137, "peak_dbfs": -0.05, "rms_dbfs": -12.79, "stereo_correlation": 0.755, "mono_loss_db": -0.57, "band_dbfs": [-14.2, -25.8, -18.9, -32.1], "side_mid_db": [-14.2, -3.1], "dominant_hz": [40, 1049], "level_spread_db": 13.6},
+      {"start": 12.137, "end": 23.803, "peak_dbfs": 0.01, "rms_dbfs": -11.72, "stereo_correlation": 0.658, "mono_loss_db": -0.81, "band_dbfs": [-14.1, -22.5, -16.4, -31.5], "side_mid_db": [-12.8, -3.0], "dominant_hz": [40, 699], "level_spread_db": 11.1},
+      {"start": 23.803, "end": 47.137, "peak_dbfs": 0.0, "rms_dbfs": -10.58, "stereo_correlation": 0.605, "mono_loss_db": -0.96, "band_dbfs": [-14.2, -16.5, -15.9, -29.8], "side_mid_db": [-12.0, -3.6], "dominant_hz": [40, 524], "level_spread_db": 6.8},
+      {"start": 47.137, "end": 70.47, "peak_dbfs": 0.22, "rms_dbfs": -9.89, "stereo_correlation": 0.487, "mono_loss_db": -1.29, "band_dbfs": [-13.2, -15.8, -15.7, -27.2], "side_mid_db": [-9.2, -2.0], "dominant_hz": [48, 588], "level_spread_db": 4.2},
+      {"start": 70.47, "end": 90.887, "peak_dbfs": 0.26, "rms_dbfs": -8.62, "stereo_correlation": 0.134, "mono_loss_db": -2.46, "band_dbfs": [-11.9, -13.7, -15.9, -27.3], "side_mid_db": [-1.6, -0.5], "dominant_hz": [87, 175], "level_spread_db": 1.8},
+      {"start": 90.887, "end": 102.8122, "peak_dbfs": 0.09, "rms_dbfs": -14.44, "stereo_correlation": 0.576, "mono_loss_db": -1.03, "band_dbfs": [-16.4, -20.7, -24.4, -35.7], "side_mid_db": [-7.9, -2.8], "dominant_hz": [36, 216], "level_spread_db": 58.3}
+    ]
+  },
+  {
+    "file": "Reed Mathis - Somnia Variation 9 Relax Sleep (Loop).mp3",
+    "seconds": 24.343764,
+    "lufs": -15.6,
+    "range_lu": 2.4,
+    "true_peak_dbtp": -2.0,
+    "whole": {"peak_dbfs": -2.05, "rms_dbfs": -17.94, "stereo_correlation": 0.271, "mono_loss_db": -2.0, "band_dbfs": [-33.0, -20.3, -22.0, -58.1], "side_mid_db": [-28.2, -2.1], "dominant_hz": [62, 233], "level_spread_db": 6.4},
+    "pulse_candidates": [{"bpm": 162.5, "correlation": 0.365}, {"bpm": 80.2, "correlation": 0.233}],
+    "waveform_s": [[12.1517, 0.173], [0.3249, 0.083], [12.0317, 0.081], [0.4367, 0.076], [0.5045, 0.068], [11.9293, 0.061], [0.8444, 0.054], [0.6549, 0.052]],
+    "attack_s": {"0-150": [[1.1374, 0.339], [0.3692, 0.321], [1.5066, 0.273], [3.058, 0.261], [4.1955, 0.259], [5.3429, 0.229], [2.6789, 0.207]], "150-1000": [[3.8263, 0.15], [1.5066, 0.146], [3.0531, 0.134], [1.1274, 0.13], [4.2005, 0.127], [5.3279, 0.123], [0.3692, 0.113]], "1000-4410": [[0.3592, 0.228], [1.5016, 0.217], [1.9107, 0.194], [1.1524, 0.192], [3.0082, 0.189], [2.3247, 0.169], [0.2544, 0.164]]},
+    "sections": [
+      {"start": 0.0, "end": 3.04, "peak_dbfs": -3.44, "rms_dbfs": -18.28, "stereo_correlation": 0.362, "mono_loss_db": -1.72, "band_dbfs": [-37.0, -19.5, -23.5, -55.3], "side_mid_db": [-29.1, -3.3], "dominant_hz": [124, 233], "level_spread_db": 6.9},
+      {"start": 3.04, "end": 6.08, "peak_dbfs": -3.36, "rms_dbfs": -16.8, "stereo_correlation": 0.123, "mono_loss_db": -2.52, "band_dbfs": [-35.4, -20.3, -19.2, -55.5], "side_mid_db": [-23.2, -0.9], "dominant_hz": [138, 371], "level_spread_db": 3.7},
+      {"start": 6.08, "end": 9.12, "peak_dbfs": -2.97, "rms_dbfs": -17.36, "stereo_correlation": 0.108, "mono_loss_db": -2.57, "band_dbfs": [-33.5, -21.0, -20.1, -61.3], "side_mid_db": [-26.6, -0.6], "dominant_hz": [62, 554], "level_spread_db": 3.7},
+      {"start": 9.12, "end": 12.152, "peak_dbfs": -4.12, "rms_dbfs": -18.97, "stereo_correlation": 0.342, "mono_loss_db": -1.79, "band_dbfs": [-35.5, -20.7, -23.7, -62.5], "side_mid_db": [-30.6, -2.9], "dominant_hz": [62, 206], "level_spread_db": 6.8},
+      {"start": 12.152, "end": 15.192, "peak_dbfs": -3.26, "rms_dbfs": -17.32, "stereo_correlation": 0.31, "mono_loss_db": -1.88, "band_dbfs": [-30.7, -19.2, -21.9, -61.3], "side_mid_db": [-33.3, -2.4], "dominant_hz": [62, 233], "level_spread_db": 6.1},
+      {"start": 15.192, "end": 18.232, "peak_dbfs": -2.05, "rms_dbfs": -17.3, "stereo_correlation": 0.294, "mono_loss_db": -1.93, "band_dbfs": [-28.8, -19.6, -21.5, -58.1], "side_mid_db": [-29.7, -2.0], "dominant_hz": [62, 370], "level_spread_db": 5.8},
+      {"start": 18.232, "end": 21.272, "peak_dbfs": -2.99, "rms_dbfs": -19.24, "stereo_correlation": 0.358, "mono_loss_db": -1.73, "band_dbfs": [-34.1, -21.7, -23.4, -57.5], "side_mid_db": [-26.7, -2.8], "dominant_hz": [62, 554], "level_spread_db": 4.8},
+      {"start": 21.272, "end": 24.3438, "peak_dbfs": -3.57, "rms_dbfs": -18.94, "stereo_correlation": 0.426, "mono_loss_db": -1.55, "band_dbfs": [-36.7, -20.2, -24.4, -58.0], "side_mid_db": [-28.9, -3.8], "dominant_hz": [62, 206], "level_spread_db": 6.2}
+    ]
+  },
+  {
+    "file": "Blue-Hour.wav",
+    "seconds": 18.0,
+    "lufs": -13.0,
+    "range_lu": 2.5,
+    "true_peak_dbtp": -1.4,
+    "whole": {"peak_dbfs": -1.43, "rms_dbfs": -14.57, "stereo_correlation": 0.889, "mono_loss_db": -0.25, "band_dbfs": [-17.1, -20.3, -23.1, -29.3], "side_mid_db": [-34.6, -8.4], "dominant_hz": [46, 277], "level_spread_db": 10.7},
+    "pulse_candidates": [{"bpm": 57.8, "correlation": 0.605}, {"bpm": 115.6, "correlation": 0.522}, {"bpm": 77.1, "correlation": 0.401}, {"bpm": 154.2, "correlation": 0.165}],
+    "waveform_s": [[8.276, 0.205], [0.7757, 0.186], [4.1376, 0.177], [0.388, 0.166], [6.2073, 0.162], [0.6463, 0.134], [0.9054, 0.123], [2.0694, 0.123]],
+    "attack_s": {"0-150": [[0.1098, 0.21], [8.2762, 0.204], [0.2444, 0.193], [4.1356, 0.177], [0.3891, 0.169], [0.5188, 0.163], [0.9179, 0.143]], "150-1000": [[0.7732, 0.403], [2.0703, 0.402], [0.2544, 0.396], [1.2921, 0.37], [1.0327, 0.369], [4.1406, 0.359], [0.5188, 0.313]], "1000-4410": [[1.0327, 0.539], [2.0703, 0.467], [0.5188, 0.425], [4.1406, 0.416], [1.5515, 0.4], [3.1079, 0.383], [0.2594, 0.361]]},
+    "sections": [
+      {"start": 0.0, "end": 8.276, "peak_dbfs": -1.73, "rms_dbfs": -14.33, "stereo_correlation": 0.919, "mono_loss_db": -0.18, "band_dbfs": [-16.5, -20.3, -24.2, -28.9], "side_mid_db": [-36.3, -9.3], "dominant_hz": [55, 277], "level_spread_db": 3.3},
+      {"start": 8.276, "end": 14.483, "peak_dbfs": -1.43, "rms_dbfs": -13.73, "stereo_correlation": 0.857, "mono_loss_db": -0.32, "band_dbfs": [-16.7, -19.1, -21.0, -27.8], "side_mid_db": [-33.6, -7.6], "dominant_hz": [46, 329], "level_spread_db": 2.9},
+      {"start": 14.483, "end": 18.0, "peak_dbfs": -2.26, "rms_dbfs": -17.69, "stereo_correlation": 0.88, "mono_loss_db": -0.27, "band_dbfs": [-20.3, -25.0, -25.8, -43.7], "side_mid_db": [-31.9, -6.5], "dominant_hz": [46, 740], "level_spread_db": 45.6}
+    ]
+  }
+]

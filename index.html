@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Frostwick Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="aurora.css"></head><body>
+<header>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#68e2c2"/><path d="M6 16v3m5-8v12m6-17v22m6-16v10m5-7v4" fill="none" stroke="#102521" stroke-linecap="round" stroke-width="3"/></svg>Frostwick <b>Studio</b></div>
+<input id="title" title="Project name" aria-label="Project name">
+<button id="new">New</button><button id="open">Open</button><button id="save">Save project</button>
+<i></i><button id="audio">＋ Audio</button><button id="film">＋ Video</button>
+<button id="export" class="primary">↓ Export WAV</button><button id="help">?</button>
+</header>
+<div class="bar">
+<button id="undo" title="Undo (Ctrl Z)">↶</button><button id="redo" title="Redo (Ctrl Y)">↷</button>
+<em></em><button id="start" title="Back to start">|◀</button><button id="play" class="primary" title="Play / Pause (Space)">▶</button>
+<button id="stop" title="Stop">■</button><button id="loop" title="Loop project">⟳</button>
+<output id="clock">00:00.000</output><em></em>
+<label>Tempo <input id="bpm" type="number" min="30" max="240"> BPM</label>
+<label>Length <input id="duration" type="number" min="1" max="300" step=".01"> s</label>
+<label>Grid <select id="snap"><option value="0">Free</option><option value="1">Beat</option><option value="2">1/8</option><option selected value="4">1/16</option><option value="-1">Frame</option></select></label>
+<i></i><span id="meters"><s></s><s></s></span><small id="peak">MASTER</small>
+</div>
+<main>
+<aside><div class="section">Sound library <span id="count"></span></div>
+<button id="auroraButton">◈ &nbsp; Aurora synth</button><button id="designer">∿ &nbsp; Sound designer</button><input id="find" placeholder="Search sounds…" aria-label="Search sounds">
+<div id="groups"></div><div class="scroll" id="bank"></div>
+<footer>▶ Preview &nbsp; · &nbsp; ＋ Insert at cursor</footer></aside>
+<section>
+<div class="actions"><strong>Arrangement</strong>
+<button id="add">＋ Track</button><button id="mark">⚑ Marker</button>
+<button id="clone" title="Duplicate (Ctrl D)">Duplicate</button><button id="split" title="Split at cursor (S)">Split</button><button id="remove">Delete</button>
+<i></i><button id="minus">−</button><button id="fit">Fit</button><button id="plus">＋</button></div>
+<div id="arrange" class="scroll"><div id="timeline"></div></div>
+<div class="actions dock"><strong>Note editor</strong><span id="lane"></span><select id="instrument" aria-label="Instrument"></select><label>Octave <input type="number" id="oct" min="1" max="6" value="4"></label><i></i><button id="lower" title="Toggle note editor">Collapse</button></div>
+<div id="notes" class="scroll"><div id="roll"></div></div>
+</section>
+<aside class="right scroll">
+<div id="movie" hidden><video muted playsinline></video><div class="actions"><button id="back">−1f</button><button id="next">+1f</button><select aria-label="Frame rate" id="fps"><option>24</option><option>25</option><option>30</option><option>60</option></select>fps<i></i><button id="close">×</button></div></div>
+<div id="inspect"></div>
+</aside>
+</main>
+<footer><span id="status">Ready</span><i></i><span>44.1 kHz &nbsp; / &nbsp; Stereo &nbsp; • &nbsp; Local session</span></footer>
+<input hidden type="file" id="file">
+<dialog id="dialog"><form method="dialog"><button class="x">×</button></form><div id="content"></div></dialog>
+<dialog id="aurora" aria-label="Aurora wavetable instrument">
+<div class="aTop">
+<strong>◈ &nbsp; AURORA</strong><small>WAVETABLE</small>
+<select id="aPreset" aria-label="Factory presets"></select>
+<input id="aName" aria-label="Patch name" maxlength="45">
+<button id="aUndo" title="Undo patch change">↶</button><button id="aRedo" title="Redo patch change">↷</button>
+<i></i><button id="aLoad">Load patch</button><button id="aSave">Save patch</button>
+<button id="aClose" aria-label="Close">×</button>
+</div>
+<div class="aRack">
+<div class="unit">
+<div class="arow"><button data-osc>OSC A</button><button data-osc>OSC B</button><i></i><select id="aShape" aria-label="Load wave shape"></select>
+<button data-frame>Frame 1</button><button data-frame>Frame 2</button></div>
+<canvas id="aWave" width="1056" height="244" title="Draw with your pointer. Teal is the editable frame. Gold shows the blend before modulation."></canvas>
+<div class="arow"><small>32 PARTIALS</small><i></i><button id="aSmooth">Smooth</button><button id="aNormalize">Normalize</button><button id="aFlip">Invert</button><button id="aCopy">Copy to other</button></div>
+<canvas id="aHarm" width="1056" height="112" title="Drag the first 32 harmonic amplitudes. Left is the fundamental."></canvas>
+<div id="aParams" class="knobs"></div>
+</div>
+<div class="aStack">
+<div class="unit"><div class="arow"><b>Filter &amp; output</b><i></i><canvas id="aScope" width="480" height="64" title="Live instrument output"></canvas><div id="aMode"></div></div><div id="aMix" class="knobs"></div></div>
+<div class="unit"><div class="arow"><button data-tab>Amp</button><button data-tab>Env 2</button><button data-tab>LFO 1</button><button data-tab>LFO 2</button></div>
+<canvas id="aCurve" width="880" height="114"></canvas><div id="aEnv" class="knobs"></div></div>
+</div>
+<div class="unit routes"><div class="arow"><b>Modulation matrix</b><i></i><small>BIPOLAR AMOUNT</small></div><div id="aMatrix"></div></div>
+</div>
+<div class="arow playStrip"><button id="aMinus">−</button><b id="aOct"></b><button id="aPlus">＋</button><div id="aKeys"></div><b id="aPitch"></b><button id="aStop">Stop</button></div>
+<div class="arow aBottom"><small id="aInfo"></small><i></i><button id="aWav">↓ Note WAV</button><button id="aUpdate">Update instrument</button><button class="primary" id="aAdd">＋ Add instrument</button></div>
+</dialog>
+<script src="aurora.js"></script><script src="bank.js"></script><script>if(!window.FrostBank){document.body.innerHTML="<h2>Run python build_bank.py in this folder, then reopen the studio.</h2>"}</script><script src="engine.js"></script><script src="demo.js"></script><script src="studio.js"></script><script src="aurora-ui.js"></script></body></html>

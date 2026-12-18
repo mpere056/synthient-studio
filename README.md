@@ -10,6 +10,15 @@ Open [index.html](index.html) in Chrome or Edge, or double-click **Start Studio.
 - [Production reference](PRODUCTION.md) covers native Score and Aurora, custom effects, picture timing, dialogue and mastering. See [The Northern Post](northern.js) and [its mix](northern.mix.json).
 - [Musical flow](MUSICAL_FLOW.md) and [FLY V2](FLY_V2.md) document listening tests and why specific edits worked. The browser is optional.
 
+## Listen to Synthient Studio
+
+| WAV | Style | Listen for |
+| --- | --- | --- |
+| [Stillwater v2](examples/Stillwater%20v2.wav) | Ambient, 80 BPM | Moving chord voices, water-like percussion and overlapping calls |
+| [Black Current v2](examples/Black%20Current%20v2.wav) | Dark dubstep, 144 BPM | Layered bass, metallic drums and a chime break |
+
+Both masters were rendered entirely from synthesized parts. The [listening guide](examples/README.md) includes timings and commands you can run on the WAVs. The [transcription guide](TRANSCRIPTION.md) explains how to use the pitch and band meters to turn observations into editable notes.
+
 ## Developer setup
 
 The browser uses the included sound bank. For offline scoring or development, use Node.js 22+ and Python 3.12. From the repository root, run
@@ -23,6 +32,7 @@ python check_cue.py
 python check_finish.py
 python check_longform.py
 python check_resynthesis.py
+python check_meters.py
 ~~~
 
 [Reference listening](MUSIC_REFERENCES.md) covers instrumentation and mix measurements. The [first](FLY.md) and [second](FLY_V2.md) long-form studies explain the calibration tools. [Resynthesis](RESYNTHESIS.md) demonstrates how to rebuild a stem using oscillators and noise. Bring your own audio for these optional reference workflows. The tests use generated fixtures.

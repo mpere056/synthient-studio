@@ -17,6 +17,8 @@ Run commands from the repository root. Python 3.12 with NumPy, SciPy and imageio
 | Python music under a native edit | Cue with `--studio` for frozen clips, or [external float stems](PRODUCTION.md#finishing-diagnostics-and-handoff) | Edit notes in Cue. Reprint after changing the performance. Use each stem once. External layers bypass voice ducking. |
 | Long, non-looping electronic arrangement | [Long-form print](longform.py) and [FLY V2](FLY_V2.md) | Score, track level and pan, dry parts, optional calibrated bus curves. This path rejects Cue inserts, sends, ducking, buses and loops. |
 
+For a [transcription](TRANSCRIPTION.md), use the pitch meter to locate possible notes and the band meter to compare levels and stereo width. Write the notes, bends and noise envelopes in the score. The [listening examples](examples/README.md) demonstrate each meter on a finished master.
+
 **Check the clock before editing.** Cue notes and markers use project beats. A note's bend, shape, color and expression use beats from its own start. Electronic attack and release use seconds. Native events and markers use seconds, phrase rows use beats, and Aurora clip expression uses source-relative seconds. Native finishing automation uses seconds. At fixed tempo, beat = frame × BPM / (60 × fps). Calculate absolute positions before rounding. Keep the real cut and voice in sync even when a musical pickup comes earlier.
 
 ## Write the transition first
@@ -123,7 +125,7 @@ In [FLY V2](FLY_V2.md), correcting a 0.9-beat early release at 144 BPM recovered
 
 1. **Listen three ways.** Stereo for depth and tails, mono for cancellation and a limited-bandwidth check for the hook, consonants and impact. The generated phone file is a 280–5,500 Hz mono approximation. For picture, play the actual encoded edit and check the first frame, transitions and end.
 2. **Read the report.** Check warnings, exact duration, loudness, true peak, any limiter retries and mono loss. For a loop inspect the seam and listen through both joins. Cue and native finishing start at −14 LUFS and −1.2 dBTP. Long-form starts at −12 LUFS and −1.2 dBTP. Use the requested delivery spec when supplied. These defaults are starting points.
-3. **Keep the edit recoverable.** Save the generator, seed, score, patch definitions, mix settings, automation, dependency versions, render command, reports, float parts and approved master. Include required banks or external audio in the private recall set. Keep reference excerpts separate from original deliverables. Local print folders and WAVs are ignored by Git.
+3. **Keep the edit recoverable.** Save the generator, seed, score, patch definitions, mix settings, automation, dependency versions, render command, reports, float parts and approved master. Include required banks or external audio in the private recall set. Keep reference excerpts separate from original deliverables. Git ignores local print folders and new WAVs by default. The two approved [example masters](examples/README.md) are tracked. Keep test renders in their own folders so they never overwrite a tracked master.
 4. **Prove recall when it matters.** Render into a fresh folder. Compare format, frame count and file hashes with unchanged software. Cue stems including returns sum before its bus. Long-form numbered parts sum to `dry.wav`. Neither sum includes final mastering. Report what was heard separately from what was measured.
 
 ### Take notes to keep with the project

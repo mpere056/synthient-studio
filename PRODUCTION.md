@@ -2,6 +2,8 @@
 
 Start with the [session workflow](WORKFLOW.md) for musical decisions, sound design and revision checks. For Python music, see [SCORING.md](SCORING.md) and [the worked scores](studies.py). Cue can print an editable score, float stems, measured master and a frozen Studio session. Use native Score for directly editable Aurora clips.
 
+For pitch, level and stereo comparisons, see [Transcribing sounds into Aurora](TRANSCRIPTION.md). Try both meters with the [listening examples](examples/README.md).
+
 No browser actions are necessary. Use Node 22+ and the system Python with numpy, scipy and imageio-ffmpeg. These tools run locally. If bank.js is missing, run python build_bank.py. Use original synthesis for music and effects. Preserve approved voice takes. Keep source media and revision files separate.
 
 For music briefs, consult the [six reference analyses and instrument tests](MUSIC_REFERENCES.md). They compare the native renderer with Blue Hour's Python instruments and cover musical timing, orchestration, stereo balance and loop transitions. Use `python reference_scan.py "reference.wav" --cuts 4 8` to compare sections of a local recording longer than 8.2 seconds.

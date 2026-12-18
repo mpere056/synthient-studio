@@ -1,6 +1,6 @@
 // Render short, isolated capability checks. No external audio required.
 const { Score, curve } = require('./score.js');
-const { Frost, Aurora } = globalThis;
+const { Synthient, Aurora } = globalThis;
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -29,9 +29,9 @@ const comp = part('Comp');
 for (let j=0;j<4;j++){
   song.phrase(comp,'guitar',3+j*.56,[[0,[50,57,60,65],.65,-3]],{spread:.009});
 }
-const g = Frost.render(Frost.validate(song.p),comp).mix[0];
-const start = Math.round(3*Frost.rate);
-const next = Math.round(3.56*Frost.rate);
+const g = Synthient.render(Synthient.validate(song.p),comp).mix[0];
+const start = Math.round(3*Synthient.rate);
+const next = Math.round(3.56*Synthient.rate);
 assert(g.slice(start,start+8820).some(x=>x!==0));
 console.log('Two dry strums identical through 200 ms:',
   g.slice(start,start+8820).every((v,j)=>v===g[next+j]));
@@ -43,21 +43,21 @@ const synth = song.patch('Long motion','Snow Pluck',p=>{
   p.routes[0]={src:'LFO 1',dst:'Cutoff',depth:35};
 });
 for(let j=0;j<12;j++)song.event(pulse,synth,5.5+j*.25,.10,57);
-const stream = Frost.render(song.p,pulse).mix[0];
-const first = stream.slice(5.5*Frost.rate,5.75*Frost.rate);
+const stream = Synthient.render(song.p,pulse).mix[0];
+const first = stream.slice(5.5*Synthient.rate,5.75*Synthient.rate);
 assert(first.some(x=>x!==0));
 console.log('First vs seventh pulse identical:',
-  first.every((v,j)=>v===stream[7*Frost.rate+j]));
+  first.every((v,j)=>v===stream[7*Synthient.rate+j]));
 
 // 4. Plucked, reed and sustained voices. Hold the root sample past its length.
 const bow=part('Sustain'), pizz=part('Short',-.3,15), reed=part('Reed',.25,18);
 song.phrase(pizz,'pizz',8.6,[[0,48,.4],[.5,55,.4],[1,60,.4],[1.5,55,.4]]);
 song.phrase(reed,'bassoon',8.6,[[0,52,.82],[1,53,.82]]);
 const held=song.event(bow,'strings',9.5,5,60);
-const output=Frost.render(song.p,bow).mix;
-console.log('Bank strings',Frost.source(song.p,held).channels,'channel(s),',
-  Frost.source(song.p,held).duration,'s, last second of 5s gate silent:',
-  output[0].slice(13.5*Frost.rate,14.5*Frost.rate).every(x=>x===0));
+const output=Synthient.render(song.p,bow).mix;
+console.log('Bank strings',Synthient.source(song.p,held).channels,'channel(s),',
+  Synthient.source(song.p,held).duration,'s, last second of 5s gate silent:',
+  output[0].slice(13.5*Synthient.rate,14.5*Synthient.rate).every(x=>x===0));
 
 // 5. Irregular meter, timed using absolute beats.
 const chime=part('Meter',0,20);
@@ -77,6 +77,6 @@ song.event(lead,pitch,18,1.8,58);
 const keys=song.patch('Detached',song.p.assets[pitch].patch,p=>p.routes[0].depth=0);
 song.event(lead,keys,20,.9,58);
 song.event(lead,keys,20.9,.9,62);
-const mix=Frost.render(Frost.validate(song.p));
+const mix=Synthient.render(Synthient.validate(song.p));
 for (const ch of mix.mix) assert(ch.every(Number.isFinite));
-fs.writeFileSync(path.join(dir,'checks.wav'),Buffer.from(Frost.wav(mix)));
+fs.writeFileSync(path.join(dir,'checks.wav'),Buffer.from(Synthient.wav(mix)));

@@ -106,7 +106,7 @@ def main():
             add(name, group, sounds.pop(name))
     count = sum(len(s["samples"]) for s in bank.values())
     assert not sounds and len(bank) == 42 and count == 114
-    output = "globalThis.FrostBank="+json.dumps(bank,separators=(",",":"))+";\n"
+    output = "globalThis.SynthientBank="+json.dumps(bank,separators=(",",":"))+";\n"
     Path(__file__).with_name("bank.js").write_bytes(output.encode("ascii"))
     print(len(bank),"sounds,",count,"samples")
 

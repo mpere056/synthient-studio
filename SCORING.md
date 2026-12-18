@@ -1,4 +1,4 @@
-# Frostwick music production
+# Synthient Studio music production
 
 Use the [session workflow](WORKFLOW.md) to choose a renderer and plan the next pass. This reference covers score authoring and playback.
 

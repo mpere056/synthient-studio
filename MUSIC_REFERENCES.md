@@ -1,4 +1,4 @@
-# Music references and Frostwick Studio
+# Music references and Synthient Studio
 
 **Development update.** This is the pre-upgrade listening study. The [current scoring guide](SCORING.md) documents the resulting instruments, connected phrases, project-time controls, effect returns and loop prints. [Six new original studies](studies.py) demonstrate them. The standalone bank preserves the sound IDs. Its synthesized timbres differ from the ones in the original listening study. The orchestral models are still stylized.
 

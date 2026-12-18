@@ -1,4 +1,4 @@
-# Frostwick Studio session workflow
+# Synthient Studio session workflow
 
 Use this guide when composing, designing sounds or revising a mix from code. Start from the last approved take. Keep it playable while working on a new version.
 

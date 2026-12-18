@@ -1,11 +1,11 @@
 // Original miniature for testing the score, Foley and stem paths.
 globalThis.demoScore=function(){
- const p=Frost.project();
+ const p=Synthient.project();
  p.title='Lanterns at Dusk';p.duration=16;p.master=1;
- p.tracks=['Celesta','Felt piano','Strings','Pizzicato','Foley','Winter air'].map((s,i)=>Frost.track(s,Frost.colors[i],i<4?'music':'fx'));
+ p.tracks=['Celesta','Felt piano','Strings','Pizzicato','Foley','Winter air'].map((s,i)=>Synthient.track(s,Synthient.colors[i],i<4?'music':'fx'));
  p.tracks.forEach((t,i)=>Object.assign(t,{db:[-12,-11,-21,-15,-13,-25][i],pan:[.12,-.15,.03,-.18,.08,0][i],room:[45,30,20,22,8,0][i]}));
  p.markers=['Lanterns','Footsteps','First light','Home'].map((name,i)=>({at:i*4,name}));
- function add(t,s,at,len,n=60,g=0){let c=Frost.clip(t,s,at,len,n,g);p.clips.push(c);return c}
+ function add(t,s,at,len,n=60,g=0){let c=Synthient.clip(t,s,at,len,n,g);p.clips.push(c);return c}
  const chords=[[50,57,65,69],[46,53,62,65],[41,48,57,60],[48,55,64,67],[50,57,65,69],[46,53,62,65],[43,50,58,65],[41,48,57,65]];
  chords.forEach(([a,b,c,d],i)=>{
    let x=i*2;

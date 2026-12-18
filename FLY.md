@@ -49,7 +49,7 @@ The study used 1,242 events in a Cue score. All nine stereo float tracks started
 8. The fills use pitched transients and decaying noise.
 9. The release part slows the final chord and closes the arrangement.
 
-The [new voices](electronic.py) are also available to other Cue scores. The [long-form print path](longform.py) renders one track at a time. It supports dry notes, grooves, clip controls, track level and pan curves, plus a separate mix pass. It rejects loops, Cue inserts, ducking and sends on this path. Use cue.py for those features. This project is a code-editable Frostwick project. The browser can import individual audio bounces but cannot edit the new Python instruments directly.
+The [new voices](electronic.py) are also available to other Cue scores. The [long-form print path](longform.py) renders one track at a time. It supports dry notes, grooves, clip controls, track level and pan curves, plus a separate mix pass. It rejects loops, Cue inserts, ducking and sends on this path. Use cue.py for those features. This project is a code-editable Synthient Studio project. The browser can import individual audio bounces but cannot edit the new Python instruments directly.
 
 The first mix pass measured the original and the synthesized bus in eight broad frequency bands with overlapping windows. The saved automation contains **gain moves in dB** at 1,024-sample intervals. No original PCM, spectral phases, isolated samples or vocals are in the synthesis score or mixer file. This is reference-assisted mixing. The saved gain curves carry some of the reference's timing and balance. For an unrelated score, start with fresh curves. The dry stems sum to dry.wav before the EQ, saturation and measured mastering stages.
 

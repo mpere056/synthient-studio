@@ -1,7 +1,7 @@
 "use strict";
 if(typeof module!=='undefined' && !globalThis.Aurora)require('./aurora.js');
 // Deterministic stereo mixer shared by the local editor and the Node renderer.
-globalThis.Frost = (() => {
+globalThis.Synthient = (() => {
 const rate=44100, cache=new WeakMap(), db=x=>10**(x/20);
 const colors=['#5addc3','#9bafff','#f2b461','#ec8aaa','#8ad0fa','#c69cf9','#b0ce74'];
 const track=(name,color=colors[0],role='music')=>({name,color,role,db:-5,pan:0,room:role==='music'?15:0,mute:false,solo:false});
@@ -31,7 +31,7 @@ function synth(patch){
  return out;
 }
 function source(p,c){
- const obj=p.assets[c.sound]||FrostBank[c.sound];
+ const obj=p.assets[c.sound]||SynthientBank[c.sound];
  if(obj.group==='Aurora'){
    // Store only a bounded set of rendered notes per instrument, keyed by tempo and gate.
    const gate=Math.max(.001,c.len+c.offset);
@@ -139,7 +139,7 @@ function validate(p){
  ok(p.version===1&&typeof p.title==='string'&&inRange(p.duration,1,300)&&inRange(p.bpm,30,240)&&inRange(p.fps,1,120)&&inRange(p.duck,0,24)&&inRange(p.master,-60,12));
  ok(p.assets&&Array.isArray(p.tracks)&&p.tracks.length&&Array.isArray(p.clips)&&Array.isArray(p.markers));
  for(let [name,obj] of Object.entries(p.assets)){
-  ok(!Object.hasOwn(FrostBank,name));
+  ok(!Object.hasOwn(SynthientBank,name));
   if(obj.group==='Aurora')Aurora.validate(obj.patch);
   else if(obj.group==='Synth'){ok(obj.patch);source(p,{sound:name,note:60})}
   else ok(obj.group==='Imports'&&[1,2].includes(obj.channels)&&!obj.patch&&typeof obj.samples[60]==='string'&&Object.keys(obj.samples).length===1);
@@ -147,7 +147,7 @@ function validate(p){
  for(let t of p.tracks)ok(typeof t.name==='string'&&/^#[a-f0-9]{6}$/i.test(t.color)&&inRange(t.pan,-1,1)&&inRange(t.db,-60,12)&&inRange(t.room,0,100)&&['music','voice','fx'].includes(t.role));
  for(let m of p.markers)ok(inRange(m.at,0,p.duration)&&typeof m.name==='string');
  for(let c of p.clips){
-   ok(Number.isInteger(c.track)&&p.tracks[c.track]&&typeof c.sound==='string'&&(Object.hasOwn(p.assets,c.sound)||Object.hasOwn(FrostBank,c.sound))&&inRange(c.at,0,p.duration)&&inRange(c.len,.001,300)&&inRange(c.offset,0,3600)&&inRange(c.note,0,127)&&inRange(c.db,-60,12)&&inRange(c.attack,0,300)&&inRange(c.release,0,300)&&inRange(c.tone,0,100));
+   ok(Number.isInteger(c.track)&&p.tracks[c.track]&&typeof c.sound==='string'&&(Object.hasOwn(p.assets,c.sound)||Object.hasOwn(SynthientBank,c.sound))&&inRange(c.at,0,p.duration)&&inRange(c.len,.001,300)&&inRange(c.offset,0,3600)&&inRange(c.note,0,127)&&inRange(c.db,-60,12)&&inRange(c.attack,0,300)&&inRange(c.release,0,300)&&inRange(c.tone,0,100));
    if(p.assets[c.sound]?.group==='Aurora'){
      ok(c.offset+c.len<=300);Aurora.expression(c.expression);
    }else ok(c.expression===undefined&&Number.isFinite(source(p,c).duration));

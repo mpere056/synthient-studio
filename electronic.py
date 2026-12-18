@@ -1,4 +1,4 @@
-"""Continuous electronic voices for the Frostwick score engine."""
+"""Continuous electronic voices for the Synthient Studio score engine."""
 import numpy as np
 from blue_instruments import SR, tline, sin, hz, mono, filt, exp
 

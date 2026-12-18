@@ -1,4 +1,4 @@
-"""Physical and additive voices for Frostwick. All excitation is generated locally."""
+"""Physical and additive voices for Synthient Studio. All excitation is generated locally."""
 import numpy as np
 from scipy import signal
 import electronic

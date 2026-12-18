@@ -3,10 +3,10 @@ const assert=require('node:assert/strict');
 require('./bank.js');
 require('./engine.js');
 require('./demo.js');
-const {project,clip,render,source,wav,validate,rate}=Frost;
+const {project,clip,render,source,wav,validate,rate}=Synthient;
 const demo=validate(demoScore());
-assert.equal(Object.keys(FrostBank).length,42);
-for(const sound of Object.keys(FrostBank)){
+assert.equal(Object.keys(SynthientBank).length,42);
+for(const sound of Object.keys(SynthientBank)){
  const c=clip(0,sound,0,.8);
  const s=source(demo,c);
  assert(s.duration>0 && s.data.some(v=>v!==0),sound);

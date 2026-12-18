@@ -4,12 +4,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)), fmt=x=>Number(x.toFixed(5));
 const label=s=>s.replaceAll('_',' ').replace(/^./,x=>x.toUpperCase());
 const pitch=n=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][n%12]+(Math.floor(n/12)-1);
-const video=document.querySelector('video'), head=165, rate=Frost.rate;
+const video=document.querySelector('video'), head=165, rate=Synthient.rate;
 let p=demoScore(), track=0, selected=-1, time=0, scale=50, sound='celesta', group='All';
 let ctx,sourceNode,preview,origin,compiled,loop=false,dirty=false,videoURL;
 let past=[],future=[],drag;
 const current=()=>p.clips[selected], status=s=>$('status').textContent=s;
-const bank=()=>({...FrostBank,...p.assets});
+const bank=()=>({...SynthientBank,...p.assets});
 const isKey=c=>['Keys','Aurora'].includes(bank()[c.sound]?.group);
 const quant=()=>$('snap').value<0?1/p.fps:+$('snap').value?60/p.bpm/+$('snap').value:0;
 function snap(t,free=false){
@@ -24,9 +24,9 @@ function node(mix){
 }
 function audition(c){
  preview?.stop();
- let test=Frost.project();test.assets=p.assets;test.bpm=p.bpm;test.duration=Math.min(10,c.len+(p.assets[c.sound]?.patch?.env?.[0]?.r??.3));
+ let test=Synthient.project();test.assets=p.assets;test.bpm=p.bpm;test.duration=Math.min(10,c.len+(p.assets[c.sound]?.patch?.env?.[0]?.r??.3));
  test.tracks=[{...p.tracks[c.track],mute:false,solo:false}];
- test.clips=[{...c,track:0,at:0}];preview=node(Frost.render(test).mix);preview.start();
+ test.clips=[{...c,track:0,at:0}];preview=node(Synthient.render(test).mix);preview.start();
 }
 function clock(){
  $('clock').textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+(time%60).toFixed(3).padStart(6,'0');
@@ -45,7 +45,7 @@ function halt(){
 function play(){
  if(sourceNode){halt();return}
  if(time>=p.duration-.001)time=0;
- audio();preview?.stop();compiled??=Frost.render(p);
+ audio();preview?.stop();compiled??=Synthient.render(p);
  sourceNode=node(compiled.mix);origin=ctx.currentTime-time;
  sourceNode.start(0,time);$('play').textContent='Ⅱ';
  if(videoURL&&time<video.duration){video.currentTime=time;video.play().catch(()=>status('Video unavailable • audio only'))}
@@ -86,7 +86,7 @@ function draw(){
  for(let k of ['title','bpm','duration','fps'])$(k).value=p[k];
  $('undo').disabled=!past.length;$('redo').disabled=!future.length;
  if(!bank()[sound])sound='celesta';
- document.title=(dirty?'• ':'')+p.title+' — Frostwick Studio';
+ document.title=(dirty?'• ':'')+p.title+' — Synthient Studio';
  library();drawTimeline();inspector();
 }
 function library(){
@@ -99,7 +99,7 @@ function library(){
  $('groups').innerHTML=cats.map((g,i)=>'<button data-g="'+i+'" class="'+(g===group?'on':'')+'">'+esc(g)+'</button>').join('');
  $('groups').onclick=e=>{if(e.target.dataset.g){group=cats[e.target.dataset.g];library()}};
  let items=Object.keys(sounds).filter(s=>(group==='All'||sounds[s].group===group)&&label(s).toLowerCase().includes($('find').value.toLowerCase()));
- $('bank').innerHTML=items.map((s,j)=>'<div draggable="true" class="item '+(sound===s?'chosen':'')+'" data-item="'+j+'" style="--accent:'+Frost.colors[(cats.indexOf(sounds[s].group)-1)%7]+'"><button title="Preview">▶</button><span title="'+esc(s)+'">'+esc(label(s))+'</span><button title="Insert" data-insert="1">＋</button></div>').join('')||'<div class="section">No matches</div>';
+ $('bank').innerHTML=items.map((s,j)=>'<div draggable="true" class="item '+(sound===s?'chosen':'')+'" data-item="'+j+'" style="--accent:'+Synthient.colors[(cats.indexOf(sounds[s].group)-1)%7]+'"><button title="Preview">▶</button><span title="'+esc(s)+'">'+esc(label(s))+'</span><button title="Insert" data-insert="1">＋</button></div>').join('')||'<div class="section">No matches</div>';
  $('bank').onclick=e=>{
   let it=e.target.closest('.item');if(!it)return;
   sound=items[it.dataset.item];
@@ -109,8 +109,8 @@ function library(){
  $('bank').ondragstart=e=>e.dataTransfer.setData('text/plain',items[e.target.closest('.item').dataset.item]);
 }
 function make(s,at,t,n=60){
- let c=Frost.clip(t,s,at,.55,n);
- if(!isKey(c))c.len=Math.min(300,Frost.source(p,c).duration);
+ let c=Synthient.clip(t,s,at,.55,n);
+ if(!isKey(c))c.len=Math.min(300,Synthient.source(p,c).duration);
  if(s==='strings')c.len=1.8;
  c.release=p.assets[s]?.group==='Aurora'?0:Math.min(.06,c.len/4);
  return c;
@@ -126,7 +126,7 @@ function insert(s,at,t=track,n=60,keys=false){
 }
 function waveform(el,c,color){
  const cv=el.querySelector('canvas'),g=cv.getContext('2d');
- const {data,channels,speed}=Frost.source(p,c);
+ const {data,channels,speed}=Synthient.source(p,c);
  let w=cv.width=Math.min(1600,Math.max(4,Math.ceil(scale*c.len))),h=cv.height=50;
  g.fillStyle=color;
  for(let i=0;i<w;i++){
@@ -184,11 +184,11 @@ function inspector(){
  '<button id="stem">↓ Stem</button><button id="deltrack">Remove track</button><hr>';
  if(c&&p.assets[c.sound]?.group==='Aurora')html+='<button id="editAurora">◈ Edit Aurora patch</button>';
  if(c)html+=heading(label(c.sound)+(isKey(c)?' · '+pitch(c.note):''))+
- field(c,'at','Start s',0,299.99,'number',.001)+field(c,'len','Length s',.001,300,'number',.001)+field(c,'offset','Trim s',0,Math.max(0,Frost.source(p,c).duration-.001),'number',.001)+
+ field(c,'at','Start s',0,299.99,'number',.001)+field(c,'len','Length s',.001,300,'number',.001)+field(c,'offset','Trim s',0,Math.max(0,Synthient.source(p,c).duration-.001),'number',.001)+
  field(c,'note',isKey(c)?'MIDI note':'Pitch¹',0,127,'number',1)+
  field(c,'db','Gain dB',-60,12,'range',1)+field(c,'tone','Tone',0,100,'range',1)+
  field(c,'attack','Fade in',0,300,'number',.001)+field(c,'release','Fade out',0,300,'number',.001)+
- '<button id="hear">▶ Listen</button><button id="rev" class="'+(c.reverse?'on':'')+'">Reverse</button><button id="oneshot">↓ Clip</button><br><small>'+(p.assets[c.sound]?.group==='Aurora'?'Aurora • note length + release':(isKey(c)?'':'¹ 60 = original pitch. ')+Frost.source(p,c).duration.toFixed(2)+' s sample • one shot')+'</small><hr>';
+ '<button id="hear">▶ Listen</button><button id="rev" class="'+(c.reverse?'on':'')+'">Reverse</button><button id="oneshot">↓ Clip</button><br><small>'+(p.assets[c.sound]?.group==='Aurora'?'Aurora • note length + release':(isKey(c)?'':'¹ 60 = original pitch. ')+Synthient.source(p,c).duration.toFixed(2)+' s sample • one shot')+'</small><hr>';
  html+=heading('Master bus')+field(p,'master','Gain dB',-60,12,'range',1)+field(p,'duck','Duck dB',0,24,'range',1)+'<small>Voice tracks lower music automatically.</small>';
  panel.innerHTML=html;
  panel.querySelectorAll('[data-field]').forEach(el=>{
@@ -313,8 +313,8 @@ function download(data,name,type){
  a.download=name.replace(/[\\/:*?"<>|]/g,'-');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 function exportWav(project=p,id=-1,name=p.title){
- const r=Frost.render(project,id);
- download(Frost.wav(r),name+'.wav','audio/wav');
+ const r=Synthient.render(project,id);
+ download(Synthient.wav(r),name+'.wav','audio/wav');
  status('Rendered '+name+' • '+project.duration.toFixed(2)+' s • '+(id>=0&&r.peak>1?'Stem exceeds 0 dBFS. Lower channel gain.':'Peak trim '+(20*Math.log10(r.trim)).toFixed(1)+' dB'));
 }
 function detach(){
@@ -339,7 +339,7 @@ async function importAudio(f){
  while(Object.hasOwn(bank(),key))key+=' 2';
  change(()=>{
   p.assets[key]={group:'Imports',channels:tracks.length,samples:{60:btoa(s)}};
-  track=p.tracks.push(Frost.track(f.name,Frost.colors[p.tracks.length%7],'voice'))-1;
+  track=p.tracks.push(Synthient.track(f.name,Synthient.colors[p.tracks.length%7],'voice'))-1;
   selected=p.clips.push(make(key,time,track))-1;grow(time+current().len);
  });status('Audio added on a voice channel • change its role in the mixer if needed.');
 }
@@ -350,15 +350,15 @@ bind('loop',()=>{$('loop').classList.toggle('on',loop=!loop)});
 bind('undo',()=>historyMove(past,future));bind('redo',()=>historyMove(future,past));
 bind('mark',()=>marker());bind('remove',erase);bind('clone',duplicate);bind('split',split);
 bind('add',()=>{
- change(()=>{track=p.tracks.push(Frost.track('Track '+(p.tracks.length+1),Frost.colors[p.tracks.length%7]))-1;selected=-1});
+ change(()=>{track=p.tracks.push(Synthient.track('Track '+(p.tracks.length+1),Synthient.colors[p.tracks.length%7]))-1;selected=-1});
  $('arrange').scrollTop=$('arrange').scrollHeight;
 });
-bind('new',()=>load(Frost.project()));
+bind('new',()=>load(Synthient.project()));
 bind('save',()=>{
- Frost.validate(p);download(JSON.stringify(p),p.title+'.local.json','application/json');
- dirty=false;document.title=p.title+' — Frostwick Studio';status('Project download requested • reattach the video when reopening.');
+ Synthient.validate(p);download(JSON.stringify(p),p.title+'.local.json','application/json');
+ dirty=false;document.title=p.title+' — Synthient Studio';status('Project download requested • reattach the video when reopening.');
 });
-bind('open',()=>file('.json',async f=>load(Frost.validate(JSON.parse(await f.text())))));
+bind('open',()=>file('.json',async f=>load(Synthient.validate(JSON.parse(await f.text())))));
 bind('audio',()=>file('audio/*',importAudio));
 bind('film',()=>file('video/*',f=>{
  halt();detach();videoURL=URL.createObjectURL(f);video.src=videoURL;
@@ -383,7 +383,7 @@ for(let id of ['plus','minus'])bind(id,()=>{
 bind('lower',()=>{$('notes').hidden=!$('notes').hidden;$('lower').textContent=$('notes').hidden?'Expand':'Collapse'});
 $('timeline').ondblclick=e=>{let m=e.target.closest('.cue');if(m)marker(+m.dataset.m)};
 $('find').oninput=library;
-$('instrument').innerHTML=Object.keys(FrostBank).filter(s=>isKey({sound:s})).map(s=>'<option value="'+s+'">'+label(s)+'</option>').join('');
+$('instrument').innerHTML=Object.keys(SynthientBank).filter(s=>isKey({sound:s})).map(s=>'<option value="'+s+'">'+label(s)+'</option>').join('');
 $('instrument').value='celesta';
 $('oct').onchange=()=>{$('oct').value=clamp(Math.round(+$('oct').value),1,6);drawTimeline()};
 for(let k of ['title','duration','bpm','fps'])$(k).onchange=()=>{
@@ -430,7 +430,7 @@ function designer(){
   return patch;
  }
  function shape(){
-  const data=Frost.synth(read()),g=$('shape').getContext('2d');
+  const data=Synthient.synth(read()),g=$('shape').getContext('2d');
   g.clearRect(0,0,405,68);g.fillStyle='#68e2c2';
   for(let x=0;x<405;x++){
    let v=0;
@@ -447,11 +447,11 @@ function designer(){
  let pending;
  for(const [k] of fields)$('sy_'+k).oninput=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{if($('shape'))shape()})};
  function effect(){
-  const patch=read(),q=Frost.project();q.duration=patch.seconds;
-  q.assets.custom={group:'Synth',patch};q.tracks=[Frost.track('FX',Frost.colors[0],'fx')];
-  q.clips=[Frost.clip(0,'custom',0,patch.seconds)];return q;
+  const patch=read(),q=Synthient.project();q.duration=patch.seconds;
+  q.assets.custom={group:'Synth',patch};q.tracks=[Synthient.track('FX',Synthient.colors[0],'fx')];
+  q.clips=[Synthient.clip(0,'custom',0,patch.seconds)];return q;
  }
- $('listen').onclick=()=>{preview?.stop();preview=node(Frost.render(effect()).mix);preview.start()};
+ $('listen').onclick=()=>{preview?.stop();preview=node(Synthient.render(effect()).mix);preview.start()};
  $('fxwav').onclick=()=>exportWav(effect(),-1,$('patchname').value||'Effect');
  $('keep').onclick=()=>{
   let key=$('patchname').value.trim()||'Effect';

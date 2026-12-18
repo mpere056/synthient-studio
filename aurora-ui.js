@@ -74,10 +74,10 @@ function history(a,b){
  b.push(patch);patch=a.pop();changed=true;paint();
 }
 function sample(n){
- let q=Frost.project();q.bpm=p.bpm;q.duration=1+patch.env[0].r;
- q.assets.aur={group:'Aurora',patch};q.clips=[Frost.clip(0,'aur',0,1,n)];
+ let q=Synthient.project();q.bpm=p.bpm;q.duration=1+patch.env[0].r;
+ q.assets.aur={group:'Aurora',patch};q.clips=[Synthient.clip(0,'aur',0,1,n)];
  q.tracks[0].db=0;q.tracks[0].room=0;
- return Frost.render(q);
+ return Synthient.render(q);
 }
 function option(arr,v){return arr.map(x=>'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>').join('')}
 function setName(name){$('aName').value=name}
@@ -269,7 +269,7 @@ bind('aLoad',()=>file('.json',async f=>{
  const obj=JSON.parse(await f.text());
  if(dlg.open)applyPreset(String(obj.name||'Imported').slice(0,45),obj.aurora);
 }));
-bind('aWav',()=>download(Frost.wav(sample(note)),name()+' '+pitch(note)+'.wav','audio/wav'));
+bind('aWav',()=>download(Synthient.wav(sample(note)),name()+' '+pitch(note)+'.wav','audio/wav'));
 function commit(update){
  stopAll();const base=name();let key=update?editing:base;
  if(!update)for(let i=2;key in bank();i++)key=base+' '+i;

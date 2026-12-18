@@ -1,8 +1,10 @@
-# Frostwick Studio
+# Synthient Studio
 
-A local desktop-browser DAW for short video scores. Open [index.html](index.html) in Chrome or Edge, or double-click **Start Studio.cmd** on Windows. No server, account or network connection is needed. The app starts with the original 16-second, six-track demo *Lanterns at Dusk*. Press Space to listen. **New** gives you a blank session.
+**Synthient Studio is a digital audio workstation built for AI agents.** Agents can write scores in JavaScript or Python, design sounds, mix tracks and render WAV files locally. You can open sessions in the browser to listen and edit. Bring your own coding agent or use the editor directly.
 
-**Start a coding session with the [Frostwick workflow](WORKFLOW.md).** Choose a renderer, write a transition, shape the instruments, compare revisions and verify delivery. The [four-second A/B example](WORKFLOW.md#try-two-bass-endings) tests one change with the other tracks held fixed.
+Open [index.html](index.html) in Chrome or Edge, or double-click **Start Studio.cmd** on Windows. No server, account or network connection is needed. The app starts with the original 16-second, six-track demo *Lanterns at Dusk*. Press Space to listen. **New** gives you a blank session.
+
+**Start a coding session with the [Synthient Studio workflow](WORKFLOW.md).** Choose a renderer, write a transition, shape the instruments, compare revisions and verify delivery. The [four-second A/B example](WORKFLOW.md#try-two-bass-endings) tests one change with the other tracks held fixed.
 
 - [Scoring reference](SCORING.md) covers 24 Python instruments and articulations, connected phrases, automation, sends and loop mastering.
 - [Production reference](PRODUCTION.md) covers native Score and Aurora, custom effects, picture timing, dialogue and mastering. See [The Northern Post](northern.js) and [its mix](northern.mix.json).
@@ -56,17 +58,17 @@ For a new score, create a JS file next to engine.js. This minimal example produc
 ```js
 require('./bank.js');
 require('./engine.js');
-const p = Frost.project();
+const p = Synthient.project();
 p.title = 'First snowfall';
 p.duration = 6;
 p.bpm = 96;
 p.markers.push({name:'Glint', at:2});
 const beat = 60 / p.bpm;
 [62, 69, 67, 74].forEach((midi, i) => {
-  p.clips.push(Frost.clip(0, 'celesta', i * beat, 1.1, midi, -5));
+  p.clips.push(Synthient.clip(0, 'celesta', i * beat, 1.1, midi, -5));
 });
-p.clips.push(Frost.clip(1, 'ice', 2, .6, 60, -9));
-require('node:fs').writeFileSync('first.local.json', JSON.stringify(Frost.validate(p)));
+p.clips.push(Synthient.clip(1, 'ice', 2, .6, 60, -9));
+require('node:fs').writeFileSync('first.local.json', JSON.stringify(Synthient.validate(p)));
 ```
 
 Track indices start at zero. Times are seconds. Key sounds use MIDI pitch numbers. For custom synthesis set p.assets[name] to an object with group 'Synth' and patch containing start and end frequencies in Hz, seconds, noise percent, cutoff Hz, attack seconds, decay, flutter Hz and seed. Use the designer to generate and save an example. The deterministic seed allows repeatable edits. Video-linked markers are in project seconds.

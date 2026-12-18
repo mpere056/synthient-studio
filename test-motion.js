@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {Score}=require('./score.js');
-const {Frost:F,Aurora:A}=globalThis;
+const {Synthient:F,Aurora:A}=globalThis;
 
 // The default note clock still retriggers. Project phase is independent of gating
 // and must be included in the note cache key.

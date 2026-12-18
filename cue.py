@@ -1,4 +1,4 @@
-"""Offline, editable scores for Frostwick. Times in beats unless explicitly in seconds."""
+"""Offline, editable scores for Synthient Studio. Times in beats unless explicitly in seconds."""
 import argparse
 import base64
 import re

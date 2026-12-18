@@ -1,4 +1,4 @@
-"""Check a Frostwick print against the main stem, without mixing the two together."""
+"""Check a Synthient Studio print against the main stem, without mixing the two together."""
 import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory

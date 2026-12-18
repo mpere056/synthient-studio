@@ -1,4 +1,4 @@
-# Producing Frostwick soundtracks from a coding session
+# Producing Synthient Studio soundtracks from a coding session
 
 Start with the [session workflow](WORKFLOW.md) for musical decisions, sound design and revision checks. For Python music, see [SCORING.md](SCORING.md) and [the worked scores](studies.py). Cue can print an editable score, float stems, measured master and a frozen Studio session. Use native Score for directly editable Aurora clips.
 

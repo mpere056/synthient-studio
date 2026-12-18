@@ -2,7 +2,7 @@
 // Small composition API. Musical events compile to the same seconds-based project as Studio.
 const fs=require('node:fs');
 require('./bank.js');require('./engine.js');
-const {Frost:F,Aurora:A}=globalThis;
+const {Synthient:F,Aurora:A}=globalThis;
 function pitch(n){
   if(Number.isInteger(n)&&n>=0&&n<=127)return n;
   const m=/^([A-Ga-g])([#b]?)(-?\d+)$/.exec(n);
